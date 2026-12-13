@@ -290,7 +290,7 @@ section.dense:has(> .cols + .lemma-statement) { padding-bottom:64px !important; 
 <footer>אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית</footer>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-paginate="true" data-footer="אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית" data-class="dense" data-theme="a3cc8bd3t4pimsnu6r34qhqlxp52yadllsoz8xd7678c" lang="C" class="dense" data-marpit-pagination="10" style="--paginate:true;--footer:אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית;--class:dense;--theme:a3cc8bd3t4pimsnu6r34qhqlxp52yadllsoz8xd7678c;" data-marpit-pagination-total="22">
-<h1>שתי הרצות על אותה רשת</h1>
+<h1>הבעיה - אי יכולת להתחרט</h1>
 <div id="ap11" dir="rtl">
 
 <div class="ap-intro">נזרים כל פעם על מסילה מכוונת מהמקור <bdi dir="ltr">s</bdi> לבור <bdi dir="ltr">t</bdi> <span class="ink-residual">כמות מקסימלית</span> שאפשר ללא הפרת אילוצים.</div>
@@ -382,7 +382,7 @@ section.dense:has(> .cols + .lemma-statement) { padding-bottom:64px !important; 
 <footer>אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית</footer>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="17" data-paginate="true" data-footer="אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית" data-class="dense" data-theme="a3cc8bd3t4pimsnu6r34qhqlxp52yadllsoz8xd7678c" lang="he" class="dense" data-marpit-pagination="17" style="--paginate:true;--footer:אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית;--class:dense;--theme:a3cc8bd3t4pimsnu6r34qhqlxp52yadllsoz8xd7678c;" data-marpit-pagination-total="22">
-<h1 id="%D7%A9%D7%AA%D7%99-%D7%94%D7%A8%D7%A6%D7%95%D7%AA-%D7%A2%D7%9C-%D7%90%D7%95%D7%AA%D7%94-%D7%A8%D7%A9%D7%AA">שתי הרצות על אותה רשת</h1>
+<h1 id="%D7%A9%D7%AA%D7%99-%D7%94%D7%A8%D7%A6%D7%95%D7%AA-%D7%A2%D7%9C-%D7%90%D7%95%D7%AA%D7%94-%D7%A8%D7%A9%D7%AA">הבעיה - אי יכולת להתחרט</h1>
 <div id="ap17" dir="rtl">
 
 <div class="ap-intro">נזרים כל פעם על מסילה מכוונת מהמקור <bdi dir="ltr">s</bdi> לבור <bdi dir="ltr">t</bdi> <span class="ink-residual">כמות מקסימלית</span> שאפשר ללא הפרת אילוצים.</div>
@@ -540,7 +540,6 @@ function buildRuns(){
    add(g,'עדכון <span class="ink-flow">הזרימה</span>',[route(path),math('<span class="ink-flow">|f|</span> = '+previous+' + '+delta+' = '+total(g))],{path,changes:path});
    add(g,i===2?'סיום ההרצה הראשונה':'הרשת אחרי ההזרמה ה'+names[i],[i===2?'מהמקור נגיע רק לקודקודים '+math('{s, z, y}')+' דרך קשתות עם <span class="ink-residual">קיבול פנוי</span>. אין מסילה לבור, ולכן ההרצה נעצרת.':'<span class="ink-flow">בכחול</span> מוצגת <span class="ink-flow">הזרימה</span> החדשה בכל קשת.',value(g)]);
  }
- const restartIndex=states.length;
  const extendedRun=frames();
  for(const [step,[flow,path,title,...lines]] of extendedRun.entries()){
    if(step===0){
@@ -552,18 +551,24 @@ function buildRuns(){
    const changes=flow&&previous&&flow!==previous?Object.keys(flow).filter(e=>flow[e]!==previous[e]):[];
    add(flow,title,lines,{path,expanded:reveal===0,reveal,changes});
  }
- return {states,restartIndex};
+ return states;
 }
-const {states,restartIndex}=buildRuns();
+const states=buildRuns();
 const ordinaryIntro=document.getElementById('ap17').querySelector('.ap-intro').innerHTML;
 const expandedIntro='פורד–פולקרסון - אותו אלגוריתם אבל על הרשת המורחבת';
+const expansionIndex=states.findIndex(state=>state.expanded);
+const expandedHeading='הפתרון - זרימה מורחבת על רשת מורחבת';
 function present(box){
+ const heading=box.closest('section').querySelector('h1');
+ const ordinaryHeading=heading.textContent;
  const intro=box.querySelector('.ap-intro');
  const graph=box.querySelector('.ap-graph'),caption=box.querySelector('.ap-caption'),legend=box.querySelector('.ap-legend');
  const markers=[...box.querySelectorAll('[data-marpit-fragment]')];
  function show(i){
    const {f,title,lines,path,expanded,reveal,changes}=states[i];
-   intro.innerHTML=i<restartIndex?ordinaryIntro:expandedIntro;
+   const solution=i>=expansionIndex;
+   heading.textContent=solution?expandedHeading:ordinaryHeading;
+   intro.innerHTML=solution?expandedIntro:ordinaryIntro;
    graph.innerHTML=draw(f,path,expanded,reveal,box.id);
    for(const e of changes)graph.querySelector('[data-label="'+e+'"] text')?.setAttribute('text-decoration','underline');
    caption.innerHTML='<h2>'+title+'</h2>'+lines.map(t=>'<p>'+t+'</p>').join('');
