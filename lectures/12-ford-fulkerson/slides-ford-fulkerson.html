@@ -156,7 +156,8 @@ section[id="4"] math { font-size:1em; }
 section[id="3"] blockquote > p { margin-block: 2px !important; }
 </style><style>  .cut25-calculations:has(~ .cut25-example[data-bespoke-marp-fragment="active"]) { display:none; }
   .cut25-example:not([data-bespoke-marp-fragment="active"]) { display:none; }
-</style></head><body><div class="bespoke-marp-osc"><button data-bespoke-marp-osc="prev" tabindex="-1" title="Previous slide">Previous slide</button><span data-bespoke-marp-osc="page"></span><button data-bespoke-marp-osc="next" tabindex="-1" title="Next slide">Next slide</button><button data-bespoke-marp-osc="fullscreen" tabindex="-1" title="Toggle fullscreen (f)">Toggle fullscreen</button><button data-bespoke-marp-osc="presenter" tabindex="-1" title="Open presenter view (p)">Open presenter view</button></div><div id=":$p"><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="1" data-footer="אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית" data-class="title" data-theme="a3cc8bd3t4pimsnu6r34qhqlxp52yadllsoz8xd7678c" lang="he" class="title" style="--footer:אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית;--class:title;--theme:a3cc8bd3t4pimsnu6r34qhqlxp52yadllsoz8xd7678c;">
+</style><style>section[id="15"] {padding-top:32px !important;padding-bottom:54px !important;font-size:22px !important;line-height:1.29 !important}
+  section[id="15"] p {margin:6px 0 !important}</style></head><body><div class="bespoke-marp-osc"><button data-bespoke-marp-osc="prev" tabindex="-1" title="Previous slide">Previous slide</button><span data-bespoke-marp-osc="page"></span><button data-bespoke-marp-osc="next" tabindex="-1" title="Next slide">Next slide</button><button data-bespoke-marp-osc="fullscreen" tabindex="-1" title="Toggle fullscreen (f)">Toggle fullscreen</button><button data-bespoke-marp-osc="presenter" tabindex="-1" title="Open presenter view (p)">Open presenter view</button></div><div id=":$p"><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="1" data-footer="אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית" data-class="title" data-theme="a3cc8bd3t4pimsnu6r34qhqlxp52yadllsoz8xd7678c" lang="he" class="title" style="--footer:אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית;--class:title;--theme:a3cc8bd3t4pimsnu6r34qhqlxp52yadllsoz8xd7678c;">
 <h1 id="אלגוריתמים">אלגוריתמים</h1>
 <h2 id="זרימה-ברשתות--אלגוריתם-פורדפולקרסון">זרימה ברשתות — אלגוריתם פורד–פולקרסון ומשפט השטף והחתך</h2>
 <h4 id="פרופ-משה-בביוף">פרופ׳ משה בביוף</h4>
@@ -552,12 +553,26 @@ present(document.getElementById('ff-expanded-demo'));
 <div style="display:contents"><a class="skip-slide" href="#15">דלג לשקף הבא</a></div>
 <footer>אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית</footer>
 </section></foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="15" data-paginate="true" data-footer="אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית" data-class="dense" data-theme="a3cc8bd3t4pimsnu6r34qhqlxp52yadllsoz8xd7678c" lang="he" class="dense" data-marpit-pagination="15" style="--paginate:true;--footer:אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית;--class:dense;--theme:a3cc8bd3t4pimsnu6r34qhqlxp52yadllsoz8xd7678c;" data-marpit-pagination-total="30">
-<h1 id="מדוע-ההרחבה-מכבדת-את-הקיבול-השיורי">מדוע ההרחבה מכבדת את הקיבול השיורי?</h1>
-<p>ברשת המורחבת בעלת הקיבול השיורי <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mrow><mi>f</mi><mi>′</mi></mrow></msub><annotation encoding="application/x-tex">c_{f&#39;}</annotation></semantics></math> מותרות גם קשתות הנכנסות למקור או היוצאות מהבור.</p>
+<h1 id="מדוע-ההרחבה-מכבדת-את-הקיבול-השיורי">האלגוריתם מחזיר זרימה מורחבת חוקית</h1>
+
+<div data-marpit-fragment>
+
+<p>נוכיח באינדוקציה (על מספר ההרחבות) שלפני הצמצום הזרימה המורחבת חוקית. בסיס האינדוקציה הוא הזרימה הריקה (טריוויאלי).</p>
+
+</div>
+
+<div data-marpit-fragment>
+
+<p><strong>הטענה נובעת ישירות מהלמות הבאות:</strong></p>
+
 <div class="claim lemma-statement">
 
 <p><strong>למת ההרחבה (חלק א).</strong> תהי <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">f&#39;</annotation></semantics></math> זרימה חוקית ב־<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">N&#39;</annotation></semantics></math>, ותהי <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> מסילת הרחבה ב־<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mrow><mi>f</mi><mi>′</mi></mrow></msub><annotation encoding="application/x-tex">G_{f&#39;}</annotation></semantics></math>. אז <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mo>=</mo><msub><mi>Δ</mi><mrow><mi>f</mi><mi>′</mi><mo>,</mo><mi>P</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta=\Delta_{f&#39;,P}</annotation></semantics></math> היא זרימה מורחבת חוקית ברשת השיורית <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mrow><mi>f</mi><mi>′</mi></mrow></msub><annotation encoding="application/x-tex">N_{f&#39;}</annotation></semantics></math>.</p>
 <p><strong>חלקים ב–ג.</strong> עבור אותה זרימה <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">f&#39;</annotation></semantics></math> ואותה מסילה <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>, הזרימה <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>′</mi><mo>=</mo><mi>f</mi><mi>′</mi><mo>+</mo><msub><mi>Δ</mi><mrow><mi>f</mi><mi>′</mi><mo>,</mo><mi>P</mi></mrow></msub></mrow><annotation encoding="application/x-tex">g&#39;=f&#39;+\Delta_{f&#39;,P}</annotation></semantics></math> חוקית ברשת <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">N&#39;</annotation></semantics></math> עם הקיבול <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">c&#39;</annotation></semantics></math>. השטף החדש הוא <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>g</mi><mi>′</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>f</mi><mi>′</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><msub><mi>c</mi><mrow><mi>f</mi><mi>′</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|g&#39;|=|f&#39;|+c_{f&#39;}(P)</annotation></semantics></math>.</p>
+
+</div>
+
+<p>ברשת השיורית בעלת הקיבול <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mrow><mi>f</mi><mi>′</mi></mrow></msub><annotation encoding="application/x-tex">c_{f&#39;}</annotation></semantics></math> מותרות גם קשתות הנכנסות למקור או היוצאות מהבור.</p>
 
 </div>
 
