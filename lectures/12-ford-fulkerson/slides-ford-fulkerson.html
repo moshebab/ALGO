@@ -560,7 +560,7 @@ present(document.getElementById('ff-expanded-demo'));
 <div class="ap-intro">הזרימה על מסילת ההרחבה וחיבורה לזרימה הקודמת</div>
 <div class="ap-scene"><svg class="ap-graph" direction="ltr" viewBox="0 0 770 421" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="רשת זרימה"></svg><div class="ap-caption" aria-live="polite"></div></div>
 <div class="ap-legend"></div>
-<div class="ap-steps" aria-hidden="true"><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span></div>
+<div class="ap-steps" aria-hidden="true"><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span><span data-marpit-fragment=""></span></div>
 </div>
 
 <script>
@@ -583,6 +583,7 @@ function augment(f,path,amount){
  return updated;
 }
 const forward=room(start,down),first=augment(start,down,forward);
+const residualOnly=Symbol("residualOnly");
 const delta=augment(start,up,room(first,up));
 const adding=Symbol('adding');
 const upper=['sx','xt'];
@@ -617,11 +618,12 @@ function frames(){
  [afterUpper,upper,topping+' · עדכון','מוסיפים 3 בכיוון המסילה וגורעים 3 בכיוון ההפוך. <span class="ink-flow">הזרימה</span> בשני הזוגות האמצעיים נשארת כפי שהייתה.',addition(beforeUpper,afterUpper)],
  [afterUpper,[],networkTitle(3),'הקשתות '+b('s → x')+' ו־'+b('z → t')+' רוויות.','גם הקשתות '+b('y → x')+' ו־'+b('x → t')+' רוויות. אין עוד מסילה שיורית מהמקור לבור.',value(total(afterUpper))]];
  const returnSteps=[
- [beforeReturn,up,returning+' · חזור',back,'נבחר מסילה שחוזרת בשני הזוגות דרך '+b('z → y → x')+'.','<span class="ink-residual">הקיבול השיורי</span> בכל כיוון הוא',math('<span class="ink-residual">c<sub>f′</sub>(u,v)</span> = <span class="ink-capacity">c′(u,v)</span> − <span class="ink-flow">f′(u,v)</span>')],
- [beforeReturn,up,returning+' · כמה אפשר להזרים?',back,math('<span class="ink-residual">c<sub>f′</sub>(z,y)</span> = 5 − (−3) = <span class="ink-residual">8</span>'),math('<span class="ink-residual">c<sub>f′</sub>(y,x)</span> = 4 − (−3) = <span class="ink-residual">7</span>'),minimum(beforeReturn,up),'רק הקשת '+b('y → x')+' מגבילה את התוספת ל־7 יחידות.'],
+ [residualOnly,[],returning+' · הרשת השיורית','מציגים רק קשתות בעלות <span class="ink-residual">קיבול שיורי חיובי</span>.',math('<span class="ink-residual">c<sub>f′</sub>(u,v)</span> = <span class="ink-capacity">c′(u,v)</span> − <span class="ink-flow">f′(u,v)</span>')],
+ [residualOnly,up,returning+' · בחירת מסילת הרחבה',back],
+ [residualOnly,up,returning+' · כמה נזרים במסילה?',back,minimum(beforeReturn,up),'הקיבול השיורי המינימלי מתקבל בקשת '+b('y → x')+'. לכן נזרים 7 יחידות במסילה.'],
  [delta,up,'איטרציה 2 · הזרימה השיורית Δ',back,'בכיוון המסילה מציבים '+math('Δ(u,v) = 7')+' ובכיוון ההפוך '+math('Δ(v,u) = −7')+'.','בכל זוג אחר מציבים אפס. הזרימה הקודמת עדיין לא השתנתה.',b('|Δ| = 7','value')],
  [adding,up,'איטרציה 2 · חיבור הזרימות',math('g′(u,v) = f′(u,v) + Δ(u,v)'),'נחבר בכל זוג סדור את הערך הקודם ואת התוספת. למשל',math('g′(z,y) = −3 + 7 = 4'),math('g′(y,z) = 3 − 7 = −4'),b('|g′| = 3 + 7 = 10','value')],
- [afterReturn,up,returning+' · הזרמת 7 יחידות','בכל אחד משני הזוגות, 3 יחידות מבטלות את <span class="ink-flow">הזרימה</span> הקודמת ו־4 זורמות בכיוון ההפוך.',math('<span class="ink-flow">f′(z,y)</span> = <span class="ink-flow">f′(y,x)</span> = −3 + 7 = 4'),math('<span class="ink-flow">f′(y,z)</span> = <span class="ink-flow">f′(x,y)</span> = 3 − 7 = −4'),addition(beforeReturn,afterReturn)],
+ [afterReturn,up,returning+' · הזרימה המעודכנת','בכל אחד משני הזוגות, 3 יחידות מבטלות את <span class="ink-flow">הזרימה</span> הקודמת ו־4 זורמות בכיוון ההפוך.',math('<span class="ink-flow">f′(z,y)</span> = <span class="ink-flow">f′(y,x)</span> = −3 + 7 = 4'),math('<span class="ink-flow">f′(y,z)</span> = <span class="ink-flow">f′(x,y)</span> = 3 − 7 = −4'),addition(beforeReturn,afterReturn)],
  [afterReturn,[],networkTitle(2),'כיוון <span class="ink-flow">הזרימה</span> התהפך בשני הזוגות. הקשת '+b('y → x')+' רוויה, ובקשת '+b('z → y')+' נותר <span class="ink-residual">קיבול שיורי 1</span>.',value(total(afterReturn))]];
  return [
  [null,[],'הרחבת הרשת','לכל כיוון חסר מגדירים <span class="ink-capacity">קיבול</span> אפס. בשני הזוגות האנטי־מקבילים שומרים על <span class="ink-capacity">הקיבולים</span> המקוריים.', 'בציור מופיעים רק זוגות של קודקודים סמוכים ברשת המקורית.'],
@@ -638,7 +640,7 @@ function frames(){
  [third,[],'חתך מינימלי וזרימה מקסימלית','ברשת המקורית סוכמים את <span class="ink-capacity">הקיבולים</span> של כל הקשתות היוצאות מ־'+b('S')+'. שלושתן רוויות.',math('<span class="ink-capacity">c(s,x)</span> + <span class="ink-capacity">c(y,x)</span> + <span class="ink-capacity">c(z,t)</span>'),math('= '+cut.outgoing.map(e=>cap[e]).join(' + ')+' = '+cut.size),'שטף כל זרימה חסום מלמעלה בקיבול כל חתך. כאן מתקיים שוויון.',b('<span class="ink-flow">|f|</span> = <span class="ink-capacity">c(S, V ∖ S)</span> = '+cut.size,'value')]];
 }
 function draw(f,sel,expanded,reveal,figure){
- const isDelta=f===delta, isSum=f===adding;
+ const onlyResidual=f===residualOnly, isDelta=f===delta, isSum=f===adding;
  if(isSum)f=first;
  const cut=reveal>=2?minCut(f):null;
  const nodeStyle=v=>cut&&cut.S.has(v)?'data-reached="'+v+'" fill="#a7efd4" stroke="#047857"':'fill="#f8fafc" stroke="#16325c"';
@@ -653,7 +655,8 @@ function draw(f,sel,expanded,reveal,figure){
   const nx=-uy*sign,ny=ux*sign,count=1;
   const point=(t,side)=>[a+(c-a)*t+nx*side,b+(d-b)*t+ny*side];
   for(const dir of [1,-1]){
-   const e=dir===1?pair:reverse(pair),k=isDelta?residual(first,e):cap[e];
+   const e=dir===1?pair:reverse(pair),k=(onlyResidual||isDelta)?residual(first,e):cap[e];
+   if(onlyResidual && k===0)continue;
    if(!expanded && !(e in original))continue;
    const gap=vertical?12:9,full=!isSum&&!!f&&k===f[e],marked=sel.includes(e);
    const counted=reveal===3&&cut.outgoing.includes(e);
@@ -681,6 +684,11 @@ function draw(f,sel,expanded,reveal,figure){
    const half=k>=10?16:8, label=(x,y,align,fill,content,attr='')=>
       '<text '+attr+' x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="'+fill+'">'+content+'</text>';
    shapes.push('<g data-label="'+e+'" font-size="27" font-family="Arial,sans-serif" font-weight="bold" transform="translate('+tx+' '+ty+') rotate('+theta+')">');
+   if(onlyResidual){
+    shapes.push(label(vertical?(dir===1?-7:-20):0,9,'middle','#bb5100',k,'data-residual="'+e+'"'));
+    shapes.push('</g>');
+    continue;
+   }
    if(isSum){
     const add=delta[e], shift=vertical?(dir===1?-31:22):0;
     shapes.push(label(shift,8,'middle','#1d4ed8','('+n+'<tspan fill="#75218d">'+(add<0?' − ':' + ')+Math.abs(add)+')</tspan><tspan fill="#dc2626"> / '+k+'</tspan>','font-size="20"'));
@@ -710,7 +718,7 @@ const run=frames();
 const states=run.map(([f,path,title,...lines],step)=>{
  const reveal=Math.max(0,step-run.length+4);
  const previous=step?run[step-1][0]:null;
- const changes=f===delta||f===adding?[]:previous===adding?Object.keys(cap).filter(e=>delta[e]!==0):f&&previous&&f!==previous?Object.keys(f).filter(e=>f[e]!==previous[e]):[];
+ const changes=f===residualOnly||f===delta||f===adding?[]:previous===adding?Object.keys(cap).filter(e=>delta[e]!==0):f&&previous&&f!==previous?Object.keys(f).filter(e=>f[e]!==previous[e]):[];
  return {f,path,title,lines,expanded:reveal===0,reveal,changes};
 });
 function present(box){
@@ -724,7 +732,8 @@ function present(box){
    const colors=!f?'<span class="ink-capacity">באדום</span> מסומן <span class="ink-capacity">הקיבול</span> בכל כיוון.':expanded?'<span class="ink-flow">בכחול</span> <span class="ink-flow">הזרימה</span> המורחבת, <span class="ink-capacity">באדום</span> <span class="ink-capacity">הקיבול</span> ובסוגריים <span class="ink-residual">כתומים</span> <span class="ink-residual">הקיבול השיורי</span>.':'<span class="ink-flow">בכחול</span> <span class="ink-flow">הזרימה</span> <span class="ink-capacity">ובאדום</span> <span class="ink-capacity">הקיבול</span>.';
    const emphasis=reveal===3?' בירוק בהיר צד המקור ובירוק כהה קשתות החתך.':reveal===2?' בירוק מסומנים הקודקודים הנגישים מהמקור.':changes.length?' קו תחתון מסמן <span class="ink-flow">זרימה</span> שהתעדכנה.':'';
    legend.innerHTML=colors+(f?' קו מקווקו מסמן קשת רוויה.':'')+emphasis;
-   if(f===delta)legend.innerHTML='<bdi dir="ltr"><strong style="color:#75218d">Δ</strong> / <span class="ink-residual">c<sub>f′</sub></span></bdi> בסגול הזרימה השיורית, בכתום הקיבול השיורי לפני ההרחבה. קו מקווקו מסמן שוויון ביניהם.';
+   if(f===residualOnly)legend.innerHTML="";
+   if(f===delta)legend.innerHTML='<bdi dir="ltr"><strong style="color:#75218d">Δ</strong> / <span class="ink-residual">c<sub>f′</sub></span></bdi> בסגול הזרימה השיורית, בכתום הקיבול השיורי. קו מקווקו מסמן שוויון ביניהם.';
    if(f===adding)legend.innerHTML='בכל כיוון מוצג <bdi dir="ltr">(<span class="ink-flow">f′</span> + <strong style="color:#75218d">Δ</strong>) / <span class="ink-capacity">c′</span></bdi>. בכחול הזרימה הקודמת, בסגול התוספת ובאדום הקיבול המקורי.';
    box.dataset.step=i+1;
  }
