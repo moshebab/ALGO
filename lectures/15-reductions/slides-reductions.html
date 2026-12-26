@@ -403,36 +403,6 @@ section.reductions:has(.a3[data-bespoke-marp-fragment="active"]):not(:has(.a4[da
 </div>
 <footer>אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית</footer>
 </section></foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-paginate="true" data-footer="אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית" data-class="reductions costs" data-theme="a3cc8bd3t4pimsnu6r34qhqlxp52yadllsoz8xd7678c" lang="he" class="reductions costs" data-marpit-pagination="8" style="--paginate:true;--footer:אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית;--class:reductions costs;--theme:a3cc8bd3t4pimsnu6r34qhqlxp52yadllsoz8xd7678c;" data-marpit-pagination-total="22">
-<h1>מה נובע מרדוקציה יעילה?</h1>
-<div class="ask">
-<p>אם <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>≤</mo><mi>B</mi></mrow></math> ברדוקציה יעילה, לאיזו בעיה כדאי לנו לחפש אלגוריתם יעיל?</p>
-</div>
-<div class="claim" data-marpit-fragment>
-<p><strong>טענה.</strong> אם <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>≤</mo><mi>B</mi></mrow></math> ברדוקציה יעילה ול־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math> יש אלגוריתם פולינומי, אז גם ל־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math> יש אלגוריתם פולינומי.</p>
-</div>
-<div class="plain" data-marpit-fragment>
-<p><strong>הוכחה.</strong> נשתמש באלגוריתם פולינומי <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="normal">ALG</mi><mi>B</mi></msub></math> לפתרון <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math>. מנכונות הרדוקציה נקבל פתרון נכון ל־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math>.</p>
-</div>
-<div class="plain" data-marpit-fragment>
-<p>נסמן ב־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math> את גודל הקלט ל־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math>. יעילות הרדוקציה מבטיחה שני חסמים פולינומיים ב־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>.<br><math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow></math> חוסם את <strong>מספר הקריאות ל־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="normal">ALG</mi><mi>B</mi></msub></math></strong>, ו־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>W</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow></math> חוסם את <strong>מספר הפעולות הבסיסיות מחוץ להן</strong>.</p>
-</div>
-<div class="plain" data-marpit-fragment>
-<p>גם <strong>גודל הקלט של כל שאילתה</strong> חסום בפולינום <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>n</mi><mo lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>p</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow></math>, כי זמן הכנתו חסום ב־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>W</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow></math>.</p>
-</div>
-<div class="plain" data-marpit-fragment>
-<p><strong>זמן הריצה של <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="normal">ALG</mi><mi>B</mi></msub></math></strong> פולינומי בגודל הקלט של השאילתה. לכן גם <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>T</mi><mi>B</mi></msub><mo>(</mo><mi>p</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>)</mo></mrow></math> פולינומי ב־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>.</p>
-</div>
-<div class="plain" data-marpit-fragment>
-<div class="equation">
-<p><math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>T</mi><mi>A</mi></msub><mo>(</mo><mi>n</mi><mo>)</mo><mo>≤</mo><mi>W</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>+</mo><mi>k</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo lspace="0.17em" rspace="0.17em">⋅</mo><msub><mi>T</mi><mi>B</mi></msub><mo>(</mo><mi>p</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>)</mo></mrow></math></p>
-</div>
-<p>אגף ימין פולינומי ב־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>, ולכן גם זמן הריצה של האלגוריתם ל־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math> פולינומי ב־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>.</p>
-</div>
-<div class="claim" data-marpit-fragment>
-<p><strong>מסקנה.</strong> אם ל־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math> אין אלגוריתם פולינומי, אז גם ל־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math> אין אלגוריתם פולינומי.</p>
-</div>
-<footer>אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית</footer>
-</section></foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-paginate="true" data-footer="אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית" data-class="reductions costs" data-theme="a3cc8bd3t4pimsnu6r34qhqlxp52yadllsoz8xd7678c" lang="he" class="reductions costs" data-marpit-pagination="9" style="--paginate:true;--footer:אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית;--class:reductions costs;--theme:a3cc8bd3t4pimsnu6r34qhqlxp52yadllsoz8xd7678c;" data-marpit-pagination-total="22">
 <h1>זיווג באמצעות זרימה — ניתוח זמן הריצה</h1>
 <div class="pair" style="margin:0 0 8px;gap:24px">
 <div class="words" style="line-height:1.27">
@@ -467,6 +437,36 @@ section.reductions:has(.a3[data-bespoke-marp-fragment="active"]):not(:has(.a4[da
 <div class="equation" style="font-size:28px">
 <p><math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo>(</mo><mi>n</mi><mo>+</mo><mi>m</mi><mo>)</mo><mo>+</mo><mi>O</mi><mo>(</mo><mi>n</mi><mo lspace="0.17em" rspace="0.17em">⋅</mo><mo>(</mo><mi>n</mi><mo>+</mo><mi>m</mi><msup><mo>)</mo><mn>2</mn></msup><mo>)</mo><mo>=</mo><mi>O</mi><mo>(</mo><mi>n</mi><mo lspace="0.17em" rspace="0.17em">⋅</mo><mo>(</mo><mi>n</mi><mo>+</mo><mi>m</mi><msup><mo>)</mo><mn>2</mn></msup><mo>)</mo></mrow></math></p>
 </div>
+</div>
+<footer>אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית</footer>
+</section></foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-paginate="true" data-footer="אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית" data-class="reductions costs" data-theme="a3cc8bd3t4pimsnu6r34qhqlxp52yadllsoz8xd7678c" lang="he" class="reductions costs" data-marpit-pagination="9" style="--paginate:true;--footer:אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית;--class:reductions costs;--theme:a3cc8bd3t4pimsnu6r34qhqlxp52yadllsoz8xd7678c;" data-marpit-pagination-total="22">
+<h1>מה נובע מרדוקציה יעילה?</h1>
+<div class="ask">
+<p>אם <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>≤</mo><mi>B</mi></mrow></math> ברדוקציה יעילה, לאיזו בעיה כדאי לנו לחפש אלגוריתם יעיל?</p>
+</div>
+<div class="claim" data-marpit-fragment>
+<p><strong>טענה.</strong> אם <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>≤</mo><mi>B</mi></mrow></math> ברדוקציה יעילה ול־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math> יש אלגוריתם פולינומי, אז גם ל־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math> יש אלגוריתם פולינומי.</p>
+</div>
+<div class="plain" data-marpit-fragment>
+<p><strong>הוכחה.</strong> נשתמש באלגוריתם פולינומי <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="normal">ALG</mi><mi>B</mi></msub></math> לפתרון <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math>. מנכונות הרדוקציה נקבל פתרון נכון ל־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math>.</p>
+</div>
+<div class="plain" data-marpit-fragment>
+<p>נסמן ב־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math> את גודל הקלט ל־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math>. יעילות הרדוקציה מבטיחה שני חסמים פולינומיים ב־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>.<br><math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow></math> חוסם את <strong>מספר הקריאות ל־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="normal">ALG</mi><mi>B</mi></msub></math></strong>, ו־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>W</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow></math> חוסם את <strong>מספר הפעולות הבסיסיות מחוץ להן</strong>.</p>
+</div>
+<div class="plain" data-marpit-fragment>
+<p>גם <strong>גודל הקלט של כל שאילתה</strong> חסום בפולינום <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>n</mi><mo lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>p</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow></math>, כי זמן הכנתו חסום ב־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>W</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow></math>.</p>
+</div>
+<div class="plain" data-marpit-fragment>
+<p><strong>זמן הריצה של <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="normal">ALG</mi><mi>B</mi></msub></math></strong> פולינומי בגודל הקלט של השאילתה. לכן גם <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>T</mi><mi>B</mi></msub><mo>(</mo><mi>p</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>)</mo></mrow></math> פולינומי ב־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>.</p>
+</div>
+<div class="plain" data-marpit-fragment>
+<div class="equation">
+<p><math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>T</mi><mi>A</mi></msub><mo>(</mo><mi>n</mi><mo>)</mo><mo>≤</mo><mi>W</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>+</mo><mi>k</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo lspace="0.17em" rspace="0.17em">⋅</mo><msub><mi>T</mi><mi>B</mi></msub><mo>(</mo><mi>p</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>)</mo></mrow></math></p>
+</div>
+<p>אגף ימין פולינומי ב־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>, ולכן גם זמן הריצה של האלגוריתם ל־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math> פולינומי ב־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>.</p>
+</div>
+<div class="claim" data-marpit-fragment>
+<p><strong>מסקנה.</strong> אם ל־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math> אין אלגוריתם פולינומי, אז גם ל־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math> אין אלגוריתם פולינומי.</p>
 </div>
 <footer>אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית</footer>
 </section></foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-paginate="true" data-footer="אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית" data-class="reductions costs cover-example" data-theme="a3cc8bd3t4pimsnu6r34qhqlxp52yadllsoz8xd7678c" lang="he" class="reductions costs cover-example" data-marpit-pagination="10" style="--paginate:true;--footer:אלגוריתמים · פרופ׳ משה בביוף · האוניברסיטה העברית;--class:reductions costs cover-example;--theme:a3cc8bd3t4pimsnu6r34qhqlxp52yadllsoz8xd7678c;" data-marpit-pagination-total="22">
