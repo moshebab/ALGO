@@ -440,12 +440,26 @@ const original=document.querySelector('.ek-run.overview .graph svg');
 const left=original.cloneNode(true);
 left.setAttribute('width','523'); left.setAttribute('height','264');
 $('fixed').append(left);
+// Keep each vertical arc's label and flow underline together, clear of its arrowhead.
+for(const edge of left.querySelectorAll('[data-cap="2"][data-arc]')){
+  const key=edge.dataset.arc;
+  if(!['ab','bx','yd','dc'].includes(key)) continue;
+  const dx=key==='ab'||key==='bx'?10:-10;
+  const dy=key==='ab'||key==='yd'?-6:-4;
+  const box=edge.querySelector('rect');
+  box.setAttribute('x',Number(box.getAttribute('x'))+6);
+  box.setAttribute('width','38');
+  for(const part of edge.querySelectorAll('rect,text,line'))
+    part.setAttribute('transform','translate('+dx+' '+dy+')');
+}
+for(const label of left.querySelectorAll('[data-arc="ya"] rect,[data-arc="ya"] text'))
+  label.setAttribute('transform','translate(0 -7)');
 // Keep the two arrowheads distinct in the reduced, fixed drawing.
 for(const back of left.querySelectorAll('[data-arc="yx"]')){
   for(const line of back.querySelectorAll('path')) line.setAttribute('d','M466 65 C409 103 317 122 240 265');
   back.querySelector('polygon').setAttribute('points','230,282 233,262 247,269');
-  back.querySelector('rect').setAttribute('y','99');
-  back.querySelector('text').setAttribute('y','124');
+  back.querySelector('rect').setAttribute('y','111');
+  back.querySelector('text').setAttribute('y','136');
 }
 for(const tip of left.querySelectorAll('polygon')){
   if(tip.closest('[data-extra],[data-arc="yx"]'))continue;
