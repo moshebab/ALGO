@@ -486,17 +486,8 @@ section.reductions:has(.a3[data-bespoke-marp-fragment="active"]):not(:has(.a4[da
 <div class="claim" data-marpit-fragment>
 <p><strong>טענה.</strong> בעיית התכנון הלינארי בשלמים (ILP) היא <bdi dir="ltr" class="txt">NP</bdi>־קשה.</p>
 </div>
-<div class="plain" data-marpit-fragment>
-<p><strong>הוכחה.</strong> ידוע שבעיית ההכרעה של כיסוי קודקודים היא <bdi dir="ltr" class="txt">NP</bdi>־קשה.</p>
-</div>
-<div class="plain" data-marpit-fragment>
-<p>כלומר, לכל בעיה <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>∈</mo><mi mathvariant="normal">NP</mi></mrow></math> מתקיים <bdi dir="ltr"><math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>≤</mo><mi mathvariant="normal">VERTEX COVER</mi></mrow></math></bdi>.</p>
-</div>
-<div class="procedure" style="line-height:1.26;padding-block:6px;margin-bottom:10px" data-marpit-fragment>
-<p>ראינו בשקף 4 ש־<bdi dir="ltr"><math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">VERTEX COVER</mi><mo>≤</mo><mi mathvariant="normal">ILP</mi></mrow></math></bdi> ברדוקציה פולינומית.</p>
-</div>
-<div class="plain" data-marpit-fragment>
-<p>לכל <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>∈</mo><mi mathvariant="normal">NP</mi></mrow></math> נקבל מהרכבת הרדוקציות <bdi dir="ltr"><math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>≤</mo><mi mathvariant="normal">VERTEX COVER</mi><mo>≤</mo><mi mathvariant="normal">ILP</mi></mrow></math></bdi>.</p>
+<div class="plain" style="line-height:1.50;margin-bottom:12px" data-marpit-fragment>
+<p><strong>הוכחה.</strong> ידוע שבעיית ההכרעה של כיסוי קודקודים היא <bdi dir="ltr" class="txt">NP</bdi>־קשה.<br>כלומר, לכל בעיה <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>∈</mo><mi mathvariant="normal">NP</mi></mrow></math> מתקיים <bdi dir="ltr"><math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>≤</mo><mi mathvariant="normal">VERTEX COVER</mi></mrow></math></bdi>.<br>ראינו בשקף 4 ש־<bdi dir="ltr"><math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">VERTEX COVER</mi><mo>≤</mo><mi mathvariant="normal">ILP</mi></mrow></math></bdi> ברדוקציה פולינומית.<br>לכל <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>∈</mo><mi mathvariant="normal">NP</mi></mrow></math> נקבל מהרכבת הרדוקציות <bdi dir="ltr"><math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>≤</mo><mi mathvariant="normal">VERTEX COVER</mi><mo>≤</mo><mi mathvariant="normal">ILP</mi></mrow></math></bdi>.</p>
 </div>
 <div class="key" data-marpit-fragment>
 <p>אלגוריתם פולינומי ל־ILP היה מאפשר לפתור בזמן פולינומי כל בעיה ב־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">NP</mi></math>.</p>
@@ -544,20 +535,22 @@ section.reductions:has(.a3[data-bespoke-marp-fragment="active"]):not(:has(.a4[da
 <div class="ask" style="margin-bottom:9px" data-marpit-fragment>
 <p>איך נענה לשאלת ההכרעה בעזרת אלגוריתם שמוצא קליקה בגודל מרבי?</p>
 </div>
-<div class="procedure" style="margin-bottom:9px" data-marpit-fragment>
+<div data-marpit-fragment>
+<div class="procedure" style="margin-bottom:9px">
 <p>נפעיל את <bdi dir="ltr" class="txt">MAX-CLIQUE</bdi> ישירות על <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>H</mi></math>. נקבל קליקה <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>C</mi><mo lspace="0em" rspace="0em">∗</mo></msup></math> ונחזיר <strong>כן</strong> אם ורק אם <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo lspace="0em" rspace="0em" stretchy="false">|</mo><msup><mi>C</mi><mo lspace="0em" rspace="0em">∗</mo></msup><mo lspace="0em" rspace="0em" stretchy="false">|</mo><mo>≥</mo><mi>k</mi></mrow></math>.</p>
 </div>
-<div class="plain" data-marpit-fragment>
+<div class="plain" style="margin-bottom:10px;line-height:1.30">
 <p>זהו בדיוק התנאי לקיום קליקה בגודל לפחות <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>. נניח שגודל הקליקה שמור עם הפלט.</p>
 </div>
-<div class="plain" data-marpit-fragment>
+<div class="plain" style="margin-bottom:10px;line-height:1.30">
 <p><strong>זמן הריצה של הרדוקציה.</strong> הקריאה נספרת כפעולה בסיסית אחת, ונותר להשוות את <math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo lspace="0em" rspace="0em" stretchy="false">|</mo><msup><mi>C</mi><mo lspace="0em" rspace="0em">∗</mo></msup><mo lspace="0em" rspace="0em" stretchy="false">|</mo></mrow></math> ל־<math dir="ltr" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>.</p>
 </div>
-<div class="plain" data-marpit-fragment>
+<div class="plain" style="margin-bottom:10px;line-height:1.30">
 <p><strong>זמן הריצה של אלגוריתם ההכרעה</strong> הוא זמן מציאת הקליקה בתוספת זמן ההשוואה.</p>
 </div>
-<div class="equation" style="margin-bottom:4px" data-marpit-fragment>
+<div class="equation" style="margin-bottom:4px">
 <p><bdi dir="ltr" class="txt">CLIQUE-DECISION ≤ MAX-CLIQUE</bdi></p>
+</div>
 </div>
 <div class="ask" style="text-align:center;margin-bottom:0" data-marpit-fragment>
 <p>האם גם ההפך נכון?</p>
